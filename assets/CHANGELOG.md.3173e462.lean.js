@@ -1,0 +1,1 @@
+import{_ as e,c as a,o as r,V as t}from"./chunks/framework.6490956a.js";const f=JSON.parse('{"title":"1.1.0 (2026-12-03)","description":"","frontmatter":{},"headers":[],"relativePath":"CHANGELOG.md"}'),o={name:"CHANGELOG.md"},i=t("",23),s=[i];function l(n,h,b,c,u,p){return r(),a("div",null,s)}const m=e(o,[["render",l]]);export{f as __pageData,m as default};

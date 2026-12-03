@@ -1,0 +1,1 @@
+import{_ as s,c as a,o as n,V as e}from"./chunks/framework.6490956a.js";const h=JSON.parse('{"title":"Release operators","description":"","frontmatter":{},"headers":[],"relativePath":"index.md"}'),l={name:"index.md"},p=e("",23),o=[p];function t(c,r,i,y,C,D){return n(),a("div",null,o)}const g=s(l,[["render",t]]);export{h as __pageData,g as default};
