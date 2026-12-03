@@ -1,3 +1,9 @@
+# [1.1.0](https://github.com/yujinpan/release-ops/compare/v1.0.2...v1.1.0) (2026-12-03)
+
+### Features
+
+- support --yes/-y flag to skip confirmation prompts ([928f321](https://github.com/yujinpan/release-ops/commit/928f321ff774b8a07b54c075d07919626777ec56))
+
 ## [1.0.2](https://github.com/yujinpan/release-ops/compare/v1.0.1...v1.0.2) (2024-11-05)
 
 ## [1.0.1](https://github.com/yujinpan/release-ops/compare/v1.0.1-beta.7...v1.0.1) (2024-04-15)
