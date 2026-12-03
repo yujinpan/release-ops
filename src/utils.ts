@@ -12,7 +12,8 @@ export function printInfo(
   process.stdout.write(picocolors[color](info));
 }
 
-export function promptsConfirm(message: string) {
+export function promptsConfirm(message: string, yes = false) {
+  if (yes) return Promise.resolve();
   return prompts({
     type: 'confirm',
     name: 'yes',

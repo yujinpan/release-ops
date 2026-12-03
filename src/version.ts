@@ -8,6 +8,11 @@ import { promptsConfirm } from './utils';
 
 export type VersionType = semver.ReleaseType | 'beta' | 'rc' | 'alpha' | string;
 
+export interface VersionOptions {
+  preId?: string;
+  yes?: boolean;
+}
+
 /**
  * Update current version
  *
@@ -21,8 +26,12 @@ export type VersionType = semver.ReleaseType | 'beta' | 'rc' | 'alpha' | string;
  */
 export async function updateVersion(
   type: VersionType = 'patch',
-  preId?: string,
+  preIdOrOptions?: string | VersionOptions,
 ): Promise<string> {
+  const { preId, yes = false } =
+    typeof preIdOrOptions === 'string'
+      ? { preId: preIdOrOptions }
+      : preIdOrOptions || {};
   const pkgPath = path.resolve(process.cwd(), 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgPath).toString());
   const currentVersion = pkg.version;
@@ -47,6 +56,7 @@ export async function updateVersion(
     `Change current version ${picocolors.green(
       currentVersion,
     )} to ${picocolors.green(nextVersion)} ?`,
+    yes,
   );
 
   fs.writeFileSync(

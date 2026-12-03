@@ -41,7 +41,12 @@ release-ops 1.0.1-beta.0
 # custom prerelease-id
 release-ops prerelease -p custom
 # 1.0.0 => 1.0.1-custom.0
+
+# skip confirmation prompts (for agents / CI)
+release-ops patch --yes
 ```
+
+All commands (`release-ops`, `tag`, `version`, `changelog`) accept `-y` / `--yes` to skip interactive confirmation prompts.
 
 ### Tag
 
@@ -55,6 +60,9 @@ release-ops tag beta
 
 # patch
 release-ops tag patch
+
+# non-interactive
+release-ops tag patch --yes
 ```
 
 ### Version
@@ -67,6 +75,9 @@ release-ops version beta
 
 # patch
 release-ops version patch
+
+# non-interactive
+release-ops version patch --yes
 ```
 
 ### Changelog
@@ -75,11 +86,12 @@ Update changelog.
 
 ```shell
 release-ops changelog
+release-ops changelog --yes
 ```
 
 ## API
 
-- release
-- makeTag
-- updateVersion
-- updateChangelog
+- `release(type?, { preId?, push?, publish?, yes? })`
+- `makeTag(type?, preIdOrOptions?)`
+- `updateVersion(type?, preIdOrOptions?)`
+- `updateChangeLog({ yes? })`

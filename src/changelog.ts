@@ -8,7 +8,12 @@ import type { Readable } from 'stream';
 
 import { promptsConfirm } from './utils';
 
-export async function updateChangeLog() {
+export interface ChangelogOptions {
+  yes?: boolean;
+}
+
+export async function updateChangeLog(options: ChangelogOptions = {}) {
+  const { yes = false } = options;
   const changelogFilePath = path.resolve(process.cwd(), 'CHANGELOG.md');
   const existChangelog = fs.existsSync(changelogFilePath)
     ? fs.readFileSync(changelogFilePath).toString()
@@ -27,6 +32,7 @@ export async function updateChangeLog() {
 
   await promptsConfirm(
     `CHANGELOG.md has been generated. Is the check correct?`,
+    yes,
   );
 }
 

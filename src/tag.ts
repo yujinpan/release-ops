@@ -4,10 +4,22 @@ import { updateChangeLog } from './changelog';
 import { $$, printInfo } from './utils';
 import { updateVersion } from './version';
 
-export async function makeTag(type?: VersionType, preId?: string) {
-  const version = await updateVersion(type, preId);
+export interface TagOptions {
+  preId?: string;
+  yes?: boolean;
+}
 
-  await updateChangeLog().catch(async (e) => {
+export async function makeTag(
+  type?: VersionType,
+  preIdOrOptions?: string | TagOptions,
+) {
+  const { preId, yes = false } =
+    typeof preIdOrOptions === 'string'
+      ? { preId: preIdOrOptions }
+      : preIdOrOptions || {};
+  const version = await updateVersion(type, { preId, yes });
+
+  await updateChangeLog({ yes }).catch(async (e) => {
     await $$`git checkout package.json CHANGELOG.md`;
     return Promise.reject(e);
   });
